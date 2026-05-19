@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --background: oklch(0.98 0.01 250);
+  --foreground: oklch(0.2 0.02 255);
+  --muted: oklch(0.46 0.02 260);
+  --surface: oklch(0.995 0.005 250);
+  --surface-strong: oklch(0.96 0.01 250);
+  --line: oklch(0.88 0.01 255);
+  --accent: oklch(0.62 0.16 250);
+  --accent-strong: oklch(0.54 0.18 250);
+  --success: oklch(0.64 0.15 150);
+  --warning: oklch(0.74 0.13 85);
+  --danger: oklch(0.6 0.2 25);
+  --shadow: 0 32px 70px -55px color-mix(in oklch, var(--foreground), transparent 85%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display-face);
+}
+
+[data-theme="dark"] {
+  --background: oklch(0.14 0.02 250);
+  --foreground: oklch(0.9 0.02 90);
+  --muted: oklch(0.7 0.02 90);
+  --surface: oklch(0.18 0.02 250);
+  --surface-strong: oklch(0.22 0.02 250);
+  --line: oklch(0.3 0.02 250);
+  --accent: oklch(0.68 0.16 250);
+  --accent-strong: oklch(0.74 0.16 250);
+  --success: oklch(0.7 0.14 150);
+  --warning: oklch(0.78 0.13 85);
+  --danger: oklch(0.68 0.18 25);
+  --shadow: 0 30px 70px -50px color-mix(in oklch, var(--foreground), transparent 90%);
+}
+
+body {
+  background:
+    radial-gradient(
+      900px 420px at 8% -10%,
+      color-mix(in oklch, var(--accent), transparent 85%),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 380px at 100% -20%,
+      color-mix(in oklch, var(--foreground), transparent 92%),
+      transparent 55%
+    ),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--accent), transparent 70%);
+  color: var(--foreground);
+}
